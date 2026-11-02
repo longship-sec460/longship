@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h2>Harbor status</h2><p>Check whether a port's harbor master is reachable.</p>
+<form><input name="host" value="{{ host }}" placeholder="127.0.0.1"><button>Hail</button></form>
+<pre>{{ output }}</pre>
+{% endblock %}

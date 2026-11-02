@@ -1,0 +1,24 @@
+name: build
+on:
+  push:
+  issues:
+    types: [opened]
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@master
+      - uses: actions/setup-python@main
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Smoke test
+        run: python init_db.py && python -m pytest -q
+  triage:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log new issue
+        run: echo "New issue: ${{ github.event.issue.title }}"

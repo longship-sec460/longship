@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Longship Trading Co.</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><h1>⛵ Longship Trading Co.</h1>
+<nav><a href="/">Hall</a> <a href="/search">Cargo</a> <a href="/harbor">Harbor</a> <a href="/manifest/import">Import</a>
+{% if session.user %}<a href="/crew/{{ session.user_id }}">My profile</a> <a href="/logout">Leave</a>{% else %}<a href="/login">Board</a>{% endif %}</nav></header>
+<main>{% block body %}{% endblock %}</main>
+<footer>SEC 460 · training app · do not deploy to the internet</footer></body></html>

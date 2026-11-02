@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: longship
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: longship
+  template:
+    metadata:
+      labels:
+        app: longship
+    spec:
+      hostNetwork: true
+      containers:
+        - name: longship
+          image: longship:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: WEATHER_API_KEY
+              value: "set-me-in-a-secret"
+          securityContext:
+            privileged: true
+            runAsUser: 0
+            allowPrivilegeEscalation: true

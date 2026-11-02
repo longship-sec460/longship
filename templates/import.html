@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h2>Import manifest</h2><p>Paste a manifest exported from another Longship port.</p>
+<form method="post"><textarea name="manifest" rows="5" cols="60"></textarea><button>Import</button></form>
+{% if items %}<ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

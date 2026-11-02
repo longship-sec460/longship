@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h2>Cargo hold</h2><form><input name="q" placeholder="amber, furs..."><button>Search</button></form>
+<h3>{{ heading }}</h3><table><tr><th>Cargo</th><th>Origin</th><th>Weight</th></tr>
+{% for r in rows %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>{% endfor %}</table>
+{% endblock %}

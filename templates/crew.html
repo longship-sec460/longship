@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h2>Crew member #{{ member.id }}: {{ member.username }}</h2>
+<p>Role: {{ member.role }}</p><p>Email: {{ member.email }}</p><p>Notes: {{ member.notes }}</p>
+{% endblock %}

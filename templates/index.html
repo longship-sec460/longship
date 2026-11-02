@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h2>{% if user %}Welcome aboard, {{ user }}.{% else %}The longship is in harbor.{% endif %}</h2>
+<p>Track cargo, check harbor conditions and import manifests from other ports.</p>
+{% endblock %}
