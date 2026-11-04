@@ -1,8 +1,11 @@
 name: build
 on:
   push:
-  issues:
-    types: [opened]
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Release note for this voyage"
+        required: false
 permissions: write-all
 jobs:
   build:
@@ -13,12 +16,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest
       - name: Smoke test
         run: python init_db.py && python -m pytest -q
-  triage:
-    if: github.event_name == 'issues'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Log new issue
-        run: echo "New issue: ${{ github.event.issue.title }}"
+      - name: Release note
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          echo "Voyage note: ${{ github.event.inputs.note }}"
